@@ -19,3 +19,7 @@ a { color: var(--accent); }
 .code { font-family: ui-monospace, Menlo, monospace; font-size: 18px; letter-spacing: .06em; overflow-wrap: anywhere; }
 footer { margin-top: 56px; font-size: 13px; color: var(--dim); }
 [hidden] { display: none !important; }
+.lang { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; }
+.lang button { font: inherit; color: var(--dim); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: transparent; }
+.lang button:hover, .lang button:focus-visible { text-decoration-color: currentColor; }
+.lang button[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--accent); }

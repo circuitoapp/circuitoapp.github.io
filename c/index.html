@@ -9,27 +9,107 @@
 </head>
 <body><main>
   <div class="mark" aria-hidden="true"></div>
-  <h1>Você foi convidado pro Circuito</h1>
-  <p class="dim">A agenda cultural da cidade, feita pelos amigos. Ainda está em teste, só com convite.</p>
+  <h1 data-i18n="h1">Você foi convidado pro Circuito</h1>
+  <p class="dim" data-i18n="intro">A agenda cultural da cidade, feita pelos amigos. Ainda está em teste, só com convite.</p>
 
-  <div class="step" id="ios"><span class="n">1</span> · Baixe o Circuito pelo site: você cria a conta com este convite, escolhe seu @ e instala o app pela App Store.
-    <a class="btn accent" id="baixar-ios" href="https://circuitoapp.com/baixar">Baixar o Circuito pro iPhone</a>
-    <p class="dim">Depois de instalar, <strong>volte aqui</strong> pro passo 2.</p></div>
+  <div class="step" id="ios"><span class="n">1</span> · <span data-i18n="ios">Baixe o Circuito pelo site: você cria a conta com este convite, escolhe seu @ e instala o app pela App Store.</span>
+    <a class="btn accent" id="baixar-ios" href="https://circuitoapp.com/baixar" data-i18n="iosBtn">Baixar o Circuito pro iPhone</a>
+    <p class="dim" data-i18n-html="iosAfter">Depois de instalar, <strong>volte aqui</strong> pro passo 2.</p></div>
 
-  <div class="step" id="android" hidden><span class="n">1</span> · O Circuito no Android está em teste na Google Play. Peça o seu acesso no site: você cria a conta com este convite, escolhe seu @ e pede o app pro Android.
-    <a class="btn accent" id="baixar" href="https://circuitoapp.com/baixar">Pedir o Circuito pro Android</a>
-    <p class="dim">Quando o acesso for liberado, instale e <strong>volte aqui</strong> pro passo 2.</p></div>
+  <div class="step" id="android" hidden><span class="n">1</span> · <span data-i18n="android">O Circuito no Android está em teste na Google Play. Peça o seu acesso no site: você cria a conta com este convite, escolhe seu @ e pede o app pro Android.</span>
+    <a class="btn accent" id="baixar" href="https://circuitoapp.com/baixar" data-i18n="androidBtn">Pedir o Circuito pro Android</a>
+    <p class="dim" data-i18n-html="androidAfter">Quando o acesso for liberado, instale e <strong>volte aqui</strong> pro passo 2.</p></div>
 
-  <div class="step"><span class="n">2</span> · Com o Circuito instalado, volte aqui, abra o convite e entre com Apple ou Google.
-    <a class="btn ghost" id="open" href="circuito://acesso">Abrir convite no app</a>
-    <p class="dim" id="paste" hidden>Se o botão não abrir, cole este código na tela de espera do <strong>app do Circuito</strong>:</p>
+  <div class="step"><span class="n">2</span> · <span data-i18n="open">Com o Circuito instalado, volte aqui, abra o convite e entre com Apple ou Google.</span>
+    <a class="btn ghost" id="open" href="circuito://acesso" data-i18n="openBtn">Abrir convite no app</a>
+    <p class="dim" id="paste" hidden data-i18n-html="paste">Se o botão não abrir, cole este código na tela de espera do <strong>app do Circuito</strong>:</p>
     <p class="code" id="code"></p></div>
 
-  <div class="step" id="web"><span class="n">ou</span> · Prefere o computador? Use o Circuito na web, com o mesmo convite. Entre com Apple, Google ou e-mail e o convite já vale.
-    <a class="btn ghost" id="webopen" href="https://circuitoapp.com/">Usar na web</a></div>
+  <div class="step" id="web"><span class="n" data-i18n="or">ou</span> · <span data-i18n="web">Prefere o computador? Use o Circuito na web, com o mesmo convite. Entre com Apple, Google ou e-mail e o convite já vale.</span>
+    <a class="btn ghost" id="webopen" href="https://circuitoapp.com/" data-i18n="webBtn">Usar na web</a></div>
 
-  <footer><a href="/privacidade/">Política de privacidade</a></footer>
+  <footer><a href="/privacidade/" data-i18n="privacy">Política de privacidade</a>
+    <nav class="lang" aria-label="Idioma · Language"></nav></footer>
 </main>
+<script>
+  // Written natively for each language, not word for word. The app's terms come from circuito-ios Localizable.xcstrings
+  // ("tela de espera" is the app's waitlist screen). The privacy policy is only in Portuguese, and its link says so.
+  window.I18N = {
+    en: {
+      title: 'Your invite to Circuito',
+      h1: 'You’re invited to Circuito',
+      intro: 'The city’s culture calendar, made by friends. Still in testing, invite only.',
+      ios: 'Get Circuito through the website: you create your account with this invite, pick your @ and install the app from the App Store.',
+      iosBtn: 'Get Circuito for iPhone',
+      iosAfter: 'Once it’s installed, <strong>come back here</strong> for step 2.',
+      android: 'Circuito for Android is being tested on Google Play. Request access on the website: you create your account with this invite, pick your @ and request the Android app.',
+      androidBtn: 'Request Circuito for Android',
+      androidAfter: 'Once you’re let in, install it and <strong>come back here</strong> for step 2.',
+      open: 'With Circuito installed, come back here, open the invite and sign in with Apple or Google.',
+      openBtn: 'Open invite in the app',
+      paste: 'If the button doesn’t work, paste this code on the waitlist screen of the <strong>Circuito app</strong>:',
+      or: 'or',
+      web: 'Rather use a computer? Use Circuito on the web with the same invite. Sign in with Apple, Google or e-mail and the invite is already applied.',
+      webBtn: 'Use on the web',
+      privacy: 'Privacy policy (in Portuguese)'
+    },
+    es: {
+      title: 'Tu invitación a Circuito',
+      h1: 'Te invitaron a Circuito',
+      intro: 'La agenda cultural de la ciudad, hecha por amigos. Todavía está en prueba, solo con invitación.',
+      ios: 'Descarga Circuito desde el sitio: creas tu cuenta con esta invitación, eliges tu @ e instalas la app desde la App Store.',
+      iosBtn: 'Descargar Circuito para iPhone',
+      iosAfter: 'Cuando la instales, <strong>vuelve aquí</strong> para el paso 2.',
+      android: 'Circuito para Android está en prueba en Google Play. Pide tu acceso en el sitio: creas tu cuenta con esta invitación, eliges tu @ y pides la app para Android.',
+      androidBtn: 'Pedir Circuito para Android',
+      androidAfter: 'Cuando te den acceso, instálala y <strong>vuelve aquí</strong> para el paso 2.',
+      open: 'Con Circuito instalado, vuelve aquí, abre la invitación y entra con Apple o Google.',
+      openBtn: 'Abrir la invitación en la app',
+      paste: 'Si el botón no la abre, pega este código en la pantalla de lista de espera de la <strong>app de Circuito</strong>:',
+      or: 'o',
+      web: '¿Prefieres la computadora? Usa Circuito en la web con la misma invitación. Entra con Apple, Google o e-mail y la invitación ya queda aplicada.',
+      webBtn: 'Usar en la web',
+      privacy: 'Política de privacidad (en portugués)'
+    },
+    ja: {
+      title: 'Circuito への招待',
+      h1: 'Circuito に招待されました',
+      intro: '友だちがつくる、街のカルチャーカレンダー。いまはテスト中で、招待制です。',
+      ios: 'サイトから Circuito を入手しましょう。この招待でアカウントをつくり、@ユーザー名を決めて、App Store からアプリをインストールします。',
+      iosBtn: 'iPhone 版 Circuito を入手',
+      iosAfter: 'インストールしたら、<strong>このページに戻って</strong>ステップ 2 へ。',
+      android: 'Android 版 Circuito は Google Play でテスト中です。サイトから利用を申請してください。この招待でアカウントをつくり、@ユーザー名を決めて、Android 版アプリを申請します。',
+      androidBtn: 'Android 版 Circuito を申請',
+      androidAfter: '利用が許可されたらインストールして、<strong>このページに戻って</strong>ステップ 2 へ。',
+      open: 'Circuito をインストールしたら、このページに戻って招待を開き、Apple または Google でログインします。',
+      openBtn: 'アプリで招待を開く',
+      paste: 'ボタンで開かないときは、<strong>Circuito アプリ</strong>のウェイトリスト画面にこのコードを貼り付けてください：',
+      or: 'または',
+      web: 'パソコンで使いたいときは、同じ招待で Web 版の Circuito を使えます。Apple、Google、またはメールでログインすれば、招待はそのまま有効です。',
+      webBtn: 'Web で使う',
+      privacy: 'プライバシーポリシー（ポルトガル語）'
+    },
+    'zh-Hans': {
+      title: 'Circuito 邀请',
+      h1: '你受邀加入 Circuito',
+      intro: '由朋友们打造的城市文化活动日历。目前仍在测试中，仅限受邀加入。',
+      ios: '通过网站获取 Circuito：用这份邀请创建账号，选好你的 @ 用户名，再从 App Store 安装 app。',
+      iosBtn: '获取 iPhone 版 Circuito',
+      iosAfter: '装好后，<strong>回到这里</strong>继续第 2 步。',
+      android: 'Android 版 Circuito 正在 Google Play 上测试。请在网站上申请使用：用这份邀请创建账号，选好你的 @ 用户名，再申请 Android 版 app。',
+      androidBtn: '申请 Android 版 Circuito',
+      androidAfter: '申请通过后，安装 app 并<strong>回到这里</strong>继续第 2 步。',
+      open: '装好 Circuito 后，回到这里打开邀请，并通过 Apple 或 Google 登录。',
+      openBtn: '在 app 中打开邀请',
+      paste: '如果按钮打不开，请把这个邀请码粘贴到 <strong>Circuito app</strong> 的候补名单页面：',
+      or: '或',
+      web: '更想用电脑？用同一份邀请在网页上使用 Circuito。通过 Apple、Google 或邮箱登录，邀请即自动生效。',
+      webBtn: '在网页上使用',
+      privacy: '隐私政策（葡萄牙语）'
+    }
+  };
+</script>
+<script src="/lang.js"></script>
 <script>
   // Android: swap step 1 (Play internal test). Both platforms get the app at circuitoapp.com/baixar.
   if (/Android/i.test(navigator.userAgent)) {
