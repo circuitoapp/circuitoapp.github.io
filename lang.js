@@ -3,7 +3,7 @@
 // before loading this script. Elements carry data-i18n="key" (text) or data-i18n-html="key" (our own markup, like
 // <strong>), and the <title> its own key, "title". The choice comes from ?lang=, then the one picked in the switch,
 // then the browser's languages, and falls back to pt-BR.
-// circuitoapp.com keeps its own choice and honors ?lang=, so links there carry the language (none for pt-BR, its default);
+// circuitoapp.com keeps its own choice and honors ?lang=, so links there always carry the language, pt-BR included;
 // a page that sets those links' href itself does it before loading this script.
 (function () {
   var LANGS = [['pt-BR', 'Português'], ['en', 'English'], ['es', 'Español'], ['ja', '日本語'], ['zh-Hans', '简体中文']];
@@ -41,7 +41,7 @@
     document.querySelectorAll('a[href]').forEach(function (a) {
       var u = new URL(a.href);
       if (u.hostname !== 'circuitoapp.com' || !/^https?:$/.test(u.protocol)) return;
-      if (lang === 'pt-BR') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+      u.searchParams.set('lang', lang);
       a.href = u.href;
     });
   }
