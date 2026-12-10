@@ -12,21 +12,22 @@
   <div class="mark" aria-hidden="true"></div>
 
   <div id="ok">
-    <h1>Abra no celular</h1>
-    <p class="dim">O link de entrada só funciona no celular onde você pediu pra entrar, com o app do Circuito instalado.</p>
-    <div class="step">Se você está nesse celular, toque aqui:
-      <a class="btn accent" id="open" href="circuito://auth">Abrir o Circuito</a>
-      <p class="dim">Se abriu num computador, procure o mesmo e-mail no celular e toque no botão de lá.</p></div>
+    <h1 data-i18n="h1">Abra no celular</h1>
+    <p class="dim" data-i18n="only">O link de entrada só funciona no celular onde você pediu pra entrar, com o app do Circuito instalado.</p>
+    <div class="step"><span data-i18n="tap">Se você está nesse celular, toque aqui:</span>
+      <a class="btn accent" id="open" href="circuito://auth" data-i18n="openBtn">Abrir o Circuito</a>
+      <p class="dim" data-i18n="computer">Se abriu num computador, procure o mesmo e-mail no celular e toque no botão de lá.</p></div>
   </div>
 
   <div id="erro" hidden>
-    <h1>Esse link não vale mais</h1>
-    <p class="dim">O link de entrada vale por 1 hora e só pode ser usado uma vez. Peça outro no app: na tela de entrar, escolha e-mail de novo.</p>
-    <p class="dim" id="detalhe"></p>
-    <a class="btn ghost" href="circuito://auth">Abrir o Circuito</a>
+    <h1 data-i18n="expired">Esse link não vale mais</h1>
+    <p class="dim" data-i18n="expiredHow">O link de entrada vale por 1 hora e só pode ser usado uma vez. Peça outro no app: na tela de entrar, escolha e-mail de novo.</p>
+    <p class="dim" id="detalhe" hidden><span data-i18n="code">Código:</span> <span id="codigo"></span></p>
+    <a class="btn ghost" href="circuito://auth" data-i18n="openBtn">Abrir o Circuito</a>
   </div>
 
-  <footer><a href="/privacidade/">Política de privacidade</a></footer>
+  <footer><a href="/privacidade/" data-i18n="privacy">Política de privacidade</a>
+    <nav class="lang" aria-label="Idioma · Language"></nav></footer>
 </main>
 <script>
   // Supabase lands here (site_url) when it can't send the person back to the app: the e-mail link opened on
@@ -39,10 +40,64 @@
     document.getElementById('ok').hidden = true;
     document.getElementById('erro').hidden = false;
     var code = params.get('error_code');
-    if (code && code !== 'otp_expired') document.getElementById('detalhe').textContent = 'Código: ' + code;
+    if (code && code !== 'otp_expired') { document.getElementById('codigo').textContent = code; document.getElementById('detalhe').hidden = false; }
   } else if (query || hash) {
     document.getElementById('open').href = 'circuito://auth' + query + hash;
   }
 </script>
+<script>
+  // Written natively for each language, not word for word; see /lang.js. The privacy policy is only in Portuguese.
+  window.I18N = {
+    en: {
+      title: 'Sign in to Circuito',
+      h1: 'Open it on your phone',
+      only: 'The sign-in link only works on the phone where you asked to sign in, with the Circuito app installed.',
+      tap: 'If you’re on that phone, tap here:',
+      openBtn: 'Open Circuito',
+      computer: 'If it opened on a computer, find the same e-mail on your phone and tap the button there.',
+      expired: 'This link has expired',
+      expiredHow: 'A sign-in link lasts 1 hour and works only once. Ask for a new one in the app: on the sign-in screen, choose e-mail again.',
+      code: 'Code:',
+      privacy: 'Privacy policy (in Portuguese)'
+    },
+    es: {
+      title: 'Entrar a Circuito',
+      h1: 'Ábrelo en el celular',
+      only: 'El enlace para entrar solo funciona en el celular donde pediste entrar, con la app de Circuito instalada.',
+      tap: 'Si estás en ese celular, toca aquí:',
+      openBtn: 'Abrir Circuito',
+      computer: 'Si se abrió en una computadora, busca el mismo e-mail en el celular y toca el botón desde ahí.',
+      expired: 'Este enlace ya no sirve',
+      expiredHow: 'El enlace para entrar dura 1 hora y solo se puede usar una vez. Pide otro en la app: en la pantalla de entrar, elige e-mail otra vez.',
+      code: 'Código:',
+      privacy: 'Política de privacidad (en portugués)'
+    },
+    ja: {
+      title: 'Circuito にログイン',
+      h1: 'スマホで開いてください',
+      only: 'ログインリンクは、ログインを申し込んだスマホで、Circuito アプリが入っているときだけ使えます。',
+      tap: 'そのスマホで見ているなら、ここをタップ：',
+      openBtn: 'Circuito を開く',
+      computer: 'パソコンで開いてしまったときは、スマホで同じメールを探して、そこにあるボタンをタップしてください。',
+      expired: 'このリンクは使えません',
+      expiredHow: 'ログインリンクの有効期限は 1 時間で、使えるのは 1 回だけです。アプリのログイン画面でもう一度「メール」を選んで、新しいリンクを受け取ってください。',
+      code: 'コード：',
+      privacy: 'プライバシーポリシー（ポルトガル語）'
+    },
+    'zh-Hans': {
+      title: '登录 Circuito',
+      h1: '请在手机上打开',
+      only: '登录链接只能在你申请登录的那部手机上使用，而且手机上要装有 Circuito app。',
+      tap: '如果你正在用那部手机，请点这里：',
+      openBtn: '打开 Circuito',
+      computer: '如果是在电脑上打开的，请在手机上找到同一封邮件，点按里面的按钮。',
+      expired: '此链接已失效',
+      expiredHow: '登录链接有效期为 1 小时，且只能使用一次。请在 app 里重新获取：在登录页面再次选择邮箱登录。',
+      code: '代码：',
+      privacy: '隐私政策（葡萄牙语）'
+    }
+  };
+</script>
+<script src="/lang.js"></script>
 </body>
 </html>
