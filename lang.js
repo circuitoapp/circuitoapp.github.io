@@ -3,6 +3,8 @@
 // before loading this script. Elements carry data-i18n="key" (text) or data-i18n-html="key" (our own markup, like
 // <strong>), and the <title> its own key, "title". The choice comes from ?lang=, then the one picked in the switch,
 // then the browser's languages, and falls back to pt-BR.
+// circuitoapp.com keeps its own choice and honors ?lang=, so links there always carry the language, pt-BR included;
+// a page that sets those links' href itself does it before loading this script.
 (function () {
   var LANGS = [['pt-BR', 'Português'], ['en', 'English'], ['es', 'Español'], ['ja', '日本語'], ['zh-Hans', '简体中文']];
   var KEY = 'circuito.lang', dict = window.I18N || {}, source = {};
@@ -35,6 +37,15 @@
   each(function (n, k, html) { source[k] = html ? n.innerHTML : n.textContent; });
   source.title = document.title;
 
+  function carry(lang) {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var u = new URL(a.href);
+      if (u.hostname !== 'circuitoapp.com' || !/^https?:$/.test(u.protocol)) return;
+      u.searchParams.set('lang', lang);
+      a.href = u.href;
+    });
+  }
+
   var current = 'pt-BR';
   function t(key) { var d = dict[current]; return d && d[key] != null ? d[key] : source[key]; }
 
@@ -43,6 +54,7 @@
     document.documentElement.lang = lang;
     each(function (n, k, html) { if (html) n.innerHTML = t(k); else n.textContent = t(k); });
     document.title = t('title');
+    carry(lang);
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === lang)); });
   }
 
